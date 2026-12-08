@@ -133,7 +133,7 @@ pre,.scroll{overflow-x:auto}
 <body>
 <header class="band">
   <div class="wrap">
-    <div class="brand"><h1>Weltquiz</h1><p>Länder auf der Karte finden, Flaggen und Umrisse erkennen – gegen die Uhr</p></div>
+    <div class="brand"><h1>Weltquiz</h1><button id="install-btn" class="btn main" hidden style="margin-left:auto">App installieren</button><p>Länder auf der Karte finden, Flaggen und Umrisse erkennen – gegen die Uhr</p></div>
     <nav aria-label="Bereiche">
       <a href="#karte" id="nav-karte">Kartenspiel</a>
       <a href="#flaggen" id="nav-flaggen">Flaggenspiel</a>
@@ -773,6 +773,10 @@ loadFlags().catch(()=>{});
 }
 </script>
 <script>
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.getElementById("install-btn").hidden=false});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;document.getElementById("install-btn").hidden=true});
+document.getElementById("install-btn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;document.getElementById("install-btn").hidden=true});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{if(r.active)r.active.postMessage("precache")}).catch(()=>{})})}
 </script>
 </body>

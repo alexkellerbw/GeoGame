@@ -1,7 +1,7 @@
 // Weltquiz service worker: makes the app installable and playable offline.
 // The app page itself is fetched network-first (so updates arrive), everything
 // else (libraries, map data, flags, fonts) is cache-first.
-const VERSION = "weltquiz-v1";
+const VERSION = "weltquiz-v2";
 const CORE = [
   "./",
   "index.html",
